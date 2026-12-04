@@ -1,7 +1,7 @@
 
 class BitwiseOperations {
 
-    // a) Swap two numbers using XOR
+  
     static void swap(int a, int b) {
         a = a ^ b;
         b = a ^ b;
@@ -10,12 +10,12 @@ class BitwiseOperations {
         System.out.println("After Swap: a = " + a + ", b = " + b);
     }
 
-    // b) Check power of two
+    
     static boolean isPowerOfTwo(int n) {
         return n > 0 && (n & (n - 1)) == 0;
     }
 
-    // c) Count set bits
+    
     static int countSetBits(int n) {
         int count = 0;
 
@@ -27,17 +27,16 @@ class BitwiseOperations {
         return count;
     }
 
-    // d) Check odd number using &
+    
     static boolean isOdd(int n) {
         return (n & 1) == 1;
     }
 
-    // e) Multiply by 8 using left shift
+    
     static int multiplyBy8(int n) {
         return n << 3;
     }
 
-    // Divide by 4 using right shift
     static int divideBy4(int n) {
         return n >> 2;
     }

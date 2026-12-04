@@ -29,13 +29,13 @@ class Billing {
 
     public static void main(String[] args) {
 
-        // 0.1 + 0.2 exact calculation
+        
         long a = toPaise("0.10");
         long b = toPaise("0.20");
 
         System.out.println("0.1 + 0.2 = " + format(a + b));
 
-        // Three items
+        
         long item1 = toPaise("100.00");
         long item2 = toPaise("200.00");
         long item3 = toPaise("300.00");
