@@ -2,7 +2,7 @@
 
 import java.util.Arrays;
 
-public class LogWindow {
+public class Logwindow {
 
     public static double[] extractWindow(double[] samples, int start, int end) {
 
