@@ -20,5 +20,5 @@ public class ReverseNumber {
         System.out.println("Reversed number: " + reverse);
 
         sc.close();
-    }
+    } 
 }
