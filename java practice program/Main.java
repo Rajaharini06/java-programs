@@ -1,48 +1,53 @@
 
-class BankAccount {
-    int accNo;
-    String name;
-    double balance;
+class Vehicle {
+    String regNo, brand;
+    double rent;
 
-    BankAccount(int accNo, String name, double balance) {
-        this.accNo = accNo;
-        this.name = name;
-        this.balance = balance;
+    Vehicle(String regNo, String brand, double rent) {
+        System.out.println("Vehicle Constructor");
+        this.regNo = regNo;
+        this.brand = brand;
+        this.rent = rent;
+    }
+
+    Vehicle() {
+        this("Not Assigned", "Unknown", 0);
     }
 }
 
-class SavingsAccount extends BankAccount {
-    double rate, minBalance;
+class Car extends Vehicle {
+    int seats;
+    boolean ac;
 
-    SavingsAccount(BankAccount b, double rate, double minBalance) {
-        super(b.accNo, b.name, b.balance);
-        this.rate = rate;
-        this.minBalance = minBalance;
+    Car(String regNo, String brand, double rent, int seats, boolean ac) {
+        super(regNo, brand, rent);
+        System.out.println("Car Constructor");
+        this.seats = seats;
+        this.ac = ac;
     }
 
-    void withdraw(double amount) {
-        if (balance - amount >= minBalance) {
-            balance -= amount;
-            System.out.println("Withdrawal Successful");
-        } else {
-            System.out.println("Withdrawal Rejected");
-        }
+    Car() {
+        this("Not Assigned", "Unknown", 0, 0, false);
     }
 
-    void creditInterest() {
-        balance += balance * rate / 100;
+    Car(Car c) {
+        this(c.regNo, c.brand, c.rent, c.seats, c.ac);
+    }
+
+    double calculateRent(int days) {
+        double total = rent * days;
+        if (ac)
+            total += total * 0.10;
+        return total;
     }
 }
 
 public class Main {
     public static void main(String[] args) {
-        BankAccount b = new BankAccount(101, "Arun", 10000);
-        SavingsAccount s = new SavingsAccount(b, 5, 2000);
+        Car c1 = new Car("TN01", "Toyota", 1000, 5, true);
+        Car c2 = new Car();
+        Car c3 = new Car(c1);
 
-        s.withdraw(3000);
-        s.withdraw(6000);
-        s.creditInterest();
-
-        System.out.println("Final Balance: " + s.balance);
+        System.out.println("Total Rent: " + c1.calculateRent(3));
     }
 }
