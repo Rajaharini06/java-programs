@@ -1,76 +1,48 @@
 
-class Employee {
-    int id;
+class BankAccount {
+    int accNo;
     String name;
-    double basicSalary;
+    double balance;
 
-    // Default constructor
-    Employee() {
-        id = 0;
-        name = "Not Assigned";
-        basicSalary = 0;
-    }
-
-    // Parameterized constructor
-    Employee(int id, String name, double basicSalary) {
-        this.id = id;
+    BankAccount(int accNo, String name, double balance) {
+        this.accNo = accNo;
         this.name = name;
-        this.basicSalary = basicSalary;
-    }
-
-    void display() {
-        System.out.println("Employee ID: " + id);
-        System.out.println("Employee Name: " + name);
-        System.out.println("Basic Salary: " + basicSalary);
+        this.balance = balance;
     }
 }
 
-class Manager extends Employee {
-    double bonusPercentage;
-    int teamSize;
+class SavingsAccount extends BankAccount {
+    double rate, minBalance;
 
-    // Default constructor
-    Manager() {
-        super();
-        bonusPercentage = 0;
-        teamSize = 0;
+    SavingsAccount(BankAccount b, double rate, double minBalance) {
+        super(b.accNo, b.name, b.balance);
+        this.rate = rate;
+        this.minBalance = minBalance;
     }
 
-    // Parameterized constructor
-    Manager(int id, String name, double basicSalary,
-            double bonusPercentage, int teamSize) {
-
-        super(id, name, basicSalary);
-        this.bonusPercentage = bonusPercentage;
-        this.teamSize = teamSize;
+    void withdraw(double amount) {
+        if (balance - amount >= minBalance) {
+            balance -= amount;
+            System.out.println("Withdrawal Successful");
+        } else {
+            System.out.println("Withdrawal Rejected");
+        }
     }
 
-    void displayManager() {
-        display();
-
-        double bonus = basicSalary * bonusPercentage / 100;
-        double totalSalary = basicSalary + bonus;
-
-        System.out.println("Bonus Percentage: " + bonusPercentage);
-        System.out.println("Team Size: " + teamSize);
-        System.out.println("Bonus Amount: " + bonus);
-        System.out.println("Total Salary: " + totalSalary);
+    void creditInterest() {
+        balance += balance * rate / 100;
     }
 }
 
 public class Main {
     public static void main(String[] args) {
+        BankAccount b = new BankAccount(101, "Arun", 10000);
+        SavingsAccount s = new SavingsAccount(b, 5, 2000);
 
-        // Manager with full details
-        Manager m1 = new Manager(101, "Arun", 50000, 10, 5);
+        s.withdraw(3000);
+        s.withdraw(6000);
+        s.creditInterest();
 
-        // Manager without details
-        Manager m2 = new Manager();
-
-        System.out.println("Manager 1 Details");
-        m1.displayManager();
-
-        System.out.println("\nManager 2 Details");
-        m2.displayManager();
+        System.out.println("Final Balance: " + s.balance);
     }
 }
