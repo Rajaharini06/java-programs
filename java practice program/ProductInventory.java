@@ -64,3 +64,4 @@ class ProductInventory {
         System.out.println("Final Price: " + calculatePrice(10000));
     }
 }
+ 
